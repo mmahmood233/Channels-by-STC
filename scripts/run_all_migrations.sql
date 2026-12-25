@@ -681,14 +681,14 @@ BEGIN
     NEW.email,
     COALESCE(NEW.raw_user_meta_data->>'full_name', NEW.email),
     COALESCE(
-      (NEW.raw_user_meta_data->>'role')::user_role,
+      (NEW.raw_user_meta_data->>'role')::public.user_role,
       'store_manager'
     ),
     'active'
   );
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 
 -- ── Inventory safety trigger function ──────────────────────────────────────
