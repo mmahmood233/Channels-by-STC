@@ -2,6 +2,12 @@
 
 An inventory and sales dashboard for a chain of phone shops. It tracks stock in every store, records sales and transfers, forecasts demand and suggests what to reorder.
 
+![Dashboard with sales, alerts and stock totals](docs/screenshots/dashboard.png)
+
+![Inventory across all branches](docs/screenshots/inventory.png)
+
+![Revenue and best-selling devices](docs/screenshots/analytics.png)
+
 ## Features
 
 - **Inventory**: stock per store, adjustments, low-stock alerts and transfers between stores
