@@ -5,9 +5,8 @@
 // Post-processes AI output to strip any hallucinated IDs.
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import OpenAI from "openai";
+import { getOpenAI } from "@/lib/openai/client";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const AI_TIMEOUT_MS = 10_000;
 const AI_MAX_SUGGESTIONS = 10;
 
@@ -292,7 +291,7 @@ Rules:
       const timeout = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
 
       // Ask OpenAI to analyze the prepared data and return JSON only.
-      const completion = await openai.chat.completions.create(
+      const completion = await getOpenAI().chat.completions.create(
         {
           model: "gpt-4o-mini",
           messages: [

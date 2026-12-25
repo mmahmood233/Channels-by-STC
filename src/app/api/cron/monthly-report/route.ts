@@ -9,8 +9,6 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { buildMonthlyReportHtml } from "@/lib/email/monthly-report-template";
 import { CURRENCY_SYMBOL } from "@/constants";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // Handles a backend API request, checks access, and returns JSON to the frontend.
 function formatBhd(amount: number) {
   return `${CURRENCY_SYMBOL} ${amount.toLocaleString("en-BH", {
@@ -46,6 +44,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const supabase = await createServiceRoleClient();
 
     const now = new Date();

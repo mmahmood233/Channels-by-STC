@@ -4,10 +4,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { buildSystemPrompt } from "@/lib/openai/prompts";
-import OpenAI from "openai";
+import type OpenAI from "openai";
+import { getOpenAI } from "@/lib/openai/client";
 import type { UserRole } from "@/types";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 // The route uses a simple intent value to decide what data should be loaded.
 // This keeps the chatbot faster because it does not need every table for every question.
@@ -592,7 +592,7 @@ export async function POST(req: NextRequest) {
 
     // Ask OpenAI for the final answer.
     // Low temperature keeps answers more stable and less creative.
-    const completion = await openai.chat.completions.create({
+    const completion = await getOpenAI().chat.completions.create({
       model: "gpt-4o-mini",
       messages,
       max_tokens: 900,
